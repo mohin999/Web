@@ -138,24 +138,21 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
 .beat-bar:nth-child(8){height:20px;animation-duration:.65s;animation-delay:.2s}
 .beat-bar:nth-child(9){height:50px;animation-duration:.55s;animation-delay:.05s}
 
-/* Hands SVG */
-.hands-only-stage{position:absolute;bottom:0;left:0;right:0;height:35vh;pointer-events:none;z-index:5;overflow:hidden}
-.hands-only-svg{position:absolute;bottom:0;width:100%;height:100%}
-.hand-silhouette{fill:rgba(8,8,12,.92);stroke:none}
-.glow-pink{filter:drop-shadow(0 -6px 18px rgba(255,16,240,.25))}
-.glow-blue{filter:drop-shadow(0 -6px 18px rgba(0,212,255,.25))}
-.glow-gold{filter:drop-shadow(0 -6px 18px rgba(212,168,83,.25))}
-.wrist-band{fill:rgba(212,168,83,.35);rx:6}
-.sound-rings{fill:none;stroke:rgba(212,168,83,.18);stroke-width:2;stroke-linecap:round;opacity:0;animation:discoBlink 2.5s ease-in-out infinite}
-.hand-a{animation:crowdBounce1 1.1s ease-in-out infinite}
-.hand-b{animation:crowdBounce2 1.3s ease-in-out infinite}
-.hand-c{animation:crowdBounce3 .9s ease-in-out infinite}
-.hand-d{animation:crowdBounce2 1.0s ease-in-out infinite}
-.music-note.n1{left:14%;animation-delay:0s}
-.music-note.n2{left:44%;animation-delay:1.2s}
-.music-note.n3{left:72%;animation-delay:2.4s}
-.music-note.n4{left:30%;animation-delay:3.1s}
-.music-note.n5{left:86%;animation-delay:.6s}
+/* Crowd wave — abstract glowing shapes at the bottom */
+.crowd-wave{position:absolute;bottom:0;left:0;right:0;height:25vh;pointer-events:none;z-index:5;overflow:hidden}
+.crowd-wave svg{position:absolute;bottom:0;width:100%;height:100%}
+.wave-blob{opacity:.6;animation:crowdSway ease-in-out infinite}
+.wave-blob.w1{animation-duration:2.5s}
+.wave-blob.w2{animation-duration:3s;animation-delay:.3s}
+.wave-blob.w3{animation-duration:2.8s;animation-delay:.6s}
+@keyframes crowdSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.crowd-glow-bar{position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(to top,rgba(10,10,10,1) 0%,rgba(10,10,10,.85) 30%,rgba(191,64,255,.08) 60%,rgba(0,212,255,.05) 80%,transparent 100%);pointer-events:none}
+.crowd-dots-row{position:absolute;bottom:8%;left:0;right:0;display:flex;justify-content:center;gap:18px;pointer-events:none}
+.crowd-dot-light{width:6px;height:6px;border-radius:50%;animation:dotPulse 2s ease-in-out infinite}
+.crowd-dot-light:nth-child(odd){background:var(--neon-pink);box-shadow:0 0 12px var(--neon-pink);animation-delay:.4s}
+.crowd-dot-light:nth-child(even){background:var(--neon-blue);box-shadow:0 0 12px var(--neon-blue)}
+.crowd-dot-light:nth-child(3n){background:var(--gold);box-shadow:0 0 12px var(--gold);animation-delay:.8s}
+@keyframes dotPulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
 
 /* ============ MARQUEE ============ */
 .marquee-section{padding:30px 0;border-top:1px solid rgba(212,168,83,.1);border-bottom:1px solid rgba(212,168,83,.1);overflow:hidden;background:var(--black-soft)}
@@ -285,9 +282,6 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
 @keyframes particleFloat{0%{transform:translateY(0);opacity:0}10%{opacity:.6}90%{opacity:.6}100%{transform:translateY(-100vh);opacity:0}}
 @keyframes photoBreath{0%{transform:scale(1.03) translateY(0)}100%{transform:scale(1.07) translateY(-10px)}}
 @keyframes noteFloat{0%{transform:translateY(0) translateX(0) rotate(-8deg);opacity:0}15%{opacity:.75}70%{opacity:.48}100%{transform:translateY(-42vh) translateX(70px) rotate(16deg);opacity:0}}
-@keyframes crowdBounce1{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes crowdBounce2{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes crowdBounce3{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 
 .reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
@@ -382,7 +376,7 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
   .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
   .cta-section{padding:100px 24px}
   .hero-logo{letter-spacing:6px}
-  .hands-only-stage{height:28vh}
+  .crowd-wave{height:20vh}
 }
 
 /* ============ LARGE PHONE / SMALL TABLET (601–767px) ============ */
@@ -399,7 +393,7 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
   .hero-sub-brand{font-size:11px;letter-spacing:5px;margin-bottom:32px}
   .hero-buttons{gap:14px}
   .btn-primary,.btn-outline{padding:14px 40px;font-size:12px;letter-spacing:2px}
-  .hands-only-stage{height:24vh}
+  .crowd-wave{height:18vh}
   .dj-stage-real{bottom:20vh;height:60px;width:min(380px,65vw)}
 
   .section{padding:70px 20px}
@@ -456,7 +450,7 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
   .btn-primary,.btn-outline{padding:14px 36px;font-size:12px;letter-spacing:2px;width:100%;max-width:300px;text-align:center;justify-content:center}
   .scroll-indicator{bottom:20px}
 
-  .hands-only-stage{height:22vh}
+  .crowd-wave{height:16vh}
   .dj-stage-real{bottom:18vh;height:50px;width:min(300px,65vw)}
   .dj-stage-real::before{font-size:16px;letter-spacing:10px}
   .laser.l5,.laser.l6,.laser.l7,.laser.l8{display:none}
@@ -575,7 +569,7 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
   .footer-social a{width:42px;height:42px}
   .mobile-menu a{font-size:20px;letter-spacing:2px}
   .marquee-item{font-size:11px;letter-spacing:3px;gap:20px;padding:0 16px}
-  .hands-only-stage{height:18vh}
+  .crowd-wave{height:14vh}
   .dj-stage-real{bottom:15vh;height:40px;width:min(220px,60vw)}
   .dj-stage-real::before{font-size:12px;letter-spacing:6px}
 }
@@ -592,7 +586,7 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
   .hero-buttons{flex-direction:row;gap:12px}
   .btn-primary,.btn-outline{padding:10px 28px;font-size:11px;width:auto;max-width:none}
   .scroll-indicator{display:none}
-  .hands-only-stage{height:30vh}
+  .crowd-wave{height:20vh}
   .dj-stage-real{display:none}
   .laser.l3,.laser.l5,.laser.l6,.laser.l7,.laser.l8{display:none}
 }
@@ -602,7 +596,7 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
   .hero-logo{font-size:clamp(60px,10vh,100px)}
   .hero-tagline{font-size:14px}
   .hero-sub-brand{margin-bottom:24px}
-  .hands-only-stage{height:30vh}
+  .crowd-wave{height:20vh}
   .stats-section{grid-template-columns:repeat(4,1fr)}
   .events-grid{grid-template-columns:1fr 1fr 1fr}
   .event-card:first-child{grid-row:span 1}
@@ -705,49 +699,21 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
   <!-- FLOATING MUSIC NOTES -->
   <div class="music-notes" id="musicNotes" aria-hidden="true"></div>
 
-  <!-- HANDS ONLY VIBING -->
-  <div class="hands-only-stage" aria-hidden="true">
-    <span class="music-note n1">♪</span>
-    <span class="music-note n2">♫</span>
-    <span class="music-note n3">♪</span>
-    <span class="music-note n4">♬</span>
-    <span class="music-note n5">♫</span>
-    <svg class="hands-only-svg" viewBox="0 0 1440 430" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <!-- CROWD ENERGY WAVE -->
+  <div class="crowd-wave" aria-hidden="true">
+    <div class="crowd-glow-bar"></div>
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;bottom:0;width:100%;height:70%;opacity:.7">
       <defs>
-        <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#11111b" stop-opacity=".35"/>
-          <stop offset="45%" stop-color="#08080d" stop-opacity=".85"/>
-          <stop offset="100%" stop-color="#050509" stop-opacity="1"/>
-        </linearGradient>
+        <linearGradient id="wg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF10F0" stop-opacity=".12"/><stop offset="100%" stop-color="#050508" stop-opacity="1"/></linearGradient>
+        <linearGradient id="wg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00D4FF" stop-opacity=".10"/><stop offset="100%" stop-color="#050508" stop-opacity="1"/></linearGradient>
+        <linearGradient id="wg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D4A853" stop-opacity=".08"/><stop offset="100%" stop-color="#050508" stop-opacity="1"/></linearGradient>
       </defs>
-      <rect x="0" y="300" width="1440" height="130" fill="url(#bottomFade)"/>
-      <path class="sound-rings" d="M210 185 Q235 160 260 185"/>
-      <path class="sound-rings" style="animation-delay:.35s" d="M640 160 Q680 125 720 160"/>
-      <path class="sound-rings" style="animation-delay:.7s" d="M1125 190 Q1160 155 1195 190"/>
-
-      <!-- left side raised hands -->
-      <path class="hand-silhouette hand-a glow-pink" d="M76 430 C80 372 88 323 93 282 C96 260 89 239 98 227 C106 216 119 227 119 246 L119 286 C119 292 127 292 128 286 L132 205 C133 188 146 179 156 188 C164 195 164 206 163 219 L160 292 C160 299 169 300 171 293 L184 214 C187 197 201 190 211 201 C217 207 218 217 215 229 L199 303 C198 310 207 313 211 307 L237 258 C245 243 260 240 268 251 C274 260 270 272 263 283 L229 338 C217 359 216 389 221 430 Z"/>
-      <rect class="wrist-band" x="91" y="376" width="113" height="12" rx="6" transform="rotate(-3 147 382)"/>
-
-      <path class="hand-silhouette hand-b glow-blue" d="M210 430 C212 380 216 334 219 300 C220 284 213 268 221 258 C230 247 242 258 242 274 L244 308 C244 315 253 315 254 308 L258 236 C259 221 272 214 281 224 C287 230 287 241 286 252 L282 318 C282 326 291 327 294 320 L311 250 C315 235 329 230 338 241 C344 248 344 257 340 268 L319 333 C316 342 325 346 331 338 L358 303 C368 290 384 290 390 303 C395 313 388 324 379 334 L337 381 C325 395 323 412 326 430 Z"/>
-      <rect class="wrist-band" x="223" y="382" width="98" height="11" rx="6" transform="rotate(4 272 388)"/>
-
-      <path class="hand-silhouette hand-c glow-gold" d="M374 430 C375 386 379 340 382 308 C384 292 378 278 386 269 C394 260 405 268 405 282 L407 317 C408 324 416 324 417 317 L421 247 C422 232 434 225 443 234 C449 240 449 250 448 262 L444 323 C444 331 453 332 456 325 L473 261 C477 247 490 242 499 252 C505 259 505 268 501 279 L480 338 C477 347 486 351 492 344 L518 312 C528 300 543 300 549 312 C554 322 547 332 538 342 L499 384 C486 398 484 414 486 430 Z"/>
-
-      <!-- center big hands -->
-      <path class="hand-silhouette hand-d glow-pink" d="M560 430 C563 365 572 311 578 266 C581 242 572 219 583 206 C592 195 607 206 607 227 L607 274 C607 282 618 282 619 274 L625 181 C626 161 642 152 653 164 C661 172 661 185 660 200 L656 283 C656 292 668 293 671 284 L687 193 C691 174 708 167 719 180 C726 188 726 201 721 216 L701 302 C699 311 711 316 717 307 L747 251 C757 234 775 231 784 245 C791 257 786 271 778 284 L740 345 C725 369 723 399 727 430 Z"/>
-      <rect class="wrist-band" x="580" y="377" width="145" height="13" rx="7" transform="rotate(2 652 384)"/>
-
-      <path class="hand-silhouette hand-a glow-blue" d="M760 430 C765 371 772 321 777 281 C780 259 773 239 783 227 C792 216 806 227 806 247 L806 292 C806 299 816 299 817 292 L823 205 C824 187 839 178 849 189 C856 197 856 209 854 222 L850 302 C850 310 861 312 864 304 L881 220 C885 203 901 197 911 209 C918 217 917 228 913 242 L892 318 C889 328 901 333 907 324 L937 278 C947 263 964 262 972 275 C978 286 973 298 965 309 L925 360 C908 382 907 407 911 430 Z"/>
-      <rect class="wrist-band" x="781" y="383" width="128" height="12" rx="6" transform="rotate(-4 845 389)"/>
-
-      <!-- right side raised hands -->
-      <path class="hand-silhouette hand-b glow-gold" d="M990 430 C992 379 997 333 1000 298 C1002 281 995 266 1004 256 C1012 247 1025 257 1025 274 L1026 307 C1027 315 1036 315 1037 307 L1042 231 C1043 215 1057 207 1066 218 C1073 225 1072 237 1071 249 L1067 318 C1067 326 1077 327 1080 319 L1098 247 C1102 231 1117 225 1126 237 C1133 245 1132 255 1128 268 L1106 333 C1103 342 1113 346 1119 338 L1146 303 C1157 290 1174 290 1180 304 C1185 314 1178 326 1168 337 L1125 382 C1112 396 1110 413 1113 430 Z"/>
-      <rect class="wrist-band" x="1006" y="381" width="107" height="11" rx="6" transform="rotate(3 1059 386)"/>
-
-      <path class="hand-silhouette hand-c glow-pink" d="M1185 430 C1187 375 1194 326 1198 288 C1201 267 1194 249 1203 238 C1212 228 1225 238 1225 256 L1226 294 C1227 301 1236 301 1237 294 L1242 214 C1243 197 1256 189 1266 200 C1273 207 1273 218 1271 231 L1268 306 C1268 314 1278 315 1281 307 L1297 228 C1301 212 1315 206 1325 218 C1331 225 1330 236 1326 248 L1307 322 C1304 331 1315 335 1321 327 L1348 284 C1358 269 1374 267 1382 280 C1388 290 1383 303 1375 314 L1337 365 C1322 385 1321 410 1324 430 Z"/>
-      <rect class="wrist-band" x="1205" y="381" width="119" height="12" rx="6" transform="rotate(-2 1265 387)"/>
+      <!-- Soft organic wave shapes — no fingers, no pointy bits -->
+      <path class="wave-blob w1" d="M0 200 L0 120 Q80 80 160 105 Q240 130 320 95 Q400 60 480 90 Q560 120 640 85 Q720 50 800 80 Q880 110 960 75 Q1040 40 1120 70 Q1200 100 1280 65 Q1360 80 1440 100 L1440 200 Z" fill="url(#wg1)"/>
+      <path class="wave-blob w2" d="M0 200 L0 140 Q100 100 200 125 Q300 150 400 115 Q500 80 600 110 Q700 140 800 100 Q900 60 1000 95 Q1100 130 1200 90 Q1300 110 1440 120 L1440 200 Z" fill="url(#wg2)"/>
+      <path class="wave-blob w3" d="M0 200 L0 150 Q120 120 240 140 Q360 160 480 130 Q600 100 720 125 Q840 150 960 115 Q1080 80 1200 110 Q1320 130 1440 135 L1440 200 Z" fill="url(#wg3)"/>
     </svg>
+    <div class="crowd-dots-row" id="crowdDots"></div>
   </div>
 
   <!-- HERO CONTENT -->
@@ -764,7 +730,7 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
       </div>
     </div>
     <p class="hero-tagline">Where Destiny Meets the Dance Floor</p>
-    <p class="hero-sub-brand">Events &bull; Concerts &bull; Nightlife &bull; Productions</p>
+    <p class="hero-sub-brand">Nightlife &bull; Concerts &bull; Culture &bull; The Movement</p>
     <div class="hero-buttons">
       <a href="#events" class="btn-primary"><span>Upcoming Events</span></a>
       <a href="#contact" class="btn-outline">Book Private Event</a>
@@ -787,10 +753,10 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
 
 <!-- STATS -->
 <div class="stats-section">
-  <div class="stat-item reveal"><div class="stat-number" data-target="200">0</div><div class="stat-label">Events Hosted</div></div>
-  <div class="stat-item reveal"><div class="stat-number" data-target="175">0</div><div class="stat-label">Thousand Guests</div></div>
-  <div class="stat-item reveal"><div class="stat-number" data-target="50">0</div><div class="stat-label">Artists Featured</div></div>
-  <div class="stat-item reveal"><div class="stat-number" data-target="8">0</div><div class="stat-label">Years of Excellence</div></div>
+  <div class="stat-item reveal"><div class="stat-number" data-target="250" data-suffix="+">0</div><div class="stat-label">Guests at Our Debut</div></div>
+  <div class="stat-item reveal"><div class="stat-number" data-target="1" data-suffix="">0</div><div class="stat-label">Sold-Out Event</div></div>
+  <div class="stat-item reveal"><div class="stat-number" data-target="100" data-suffix="%">0</div><div class="stat-label">Energy Guaranteed</div></div>
+  <div class="stat-item reveal"><div class="stat-number" data-target="0" data-suffix="∞">0</div><div class="stat-label">Events on the Horizon</div></div>
 </div>
 
 <!-- ABOUT -->
@@ -799,8 +765,8 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
     <div class="about-image reveal"><div class="about-image-inner"></div><div class="about-image-border"></div></div>
     <div>
       <div class="section-label reveal">Who We Are</div>
-      <h2 class="section-title reveal">Born from<br>Passion, Built<br>for <span style="color:var(--gold)">Legacy</span></h2>
-      <p class="section-desc reveal">Kizmat Events is Michigan's most prestigious Desi and Bollywood entertainment brand. From electrifying nightclub takeovers to sold-out arena concerts, we craft unforgettable experiences that unite cultures and ignite dance floors across North America.</p>
+      <h2 class="section-title reveal">The Name<br>You'll<br>Remember<span style="color:var(--gold)">.</span></h2>
+      <p class="section-desc reveal">Kizmat Events launched with a bang — 250+ guests, one unforgettable night, and a clear mission. We're Michigan's next big Desi and Bollywood entertainment brand, and we're just getting started. Every event we build is a step toward becoming the name that defines nightlife and culture across the Midwest.</p>
       <div class="about-features reveal">
         <div class="about-feature"><h4>Nightlife</h4><p>Premium club events with world-class DJs and immersive production</p></div>
         <div class="about-feature"><h4>Concerts</h4><p>Headlining tours featuring top Bollywood and indie artists</p></div>
@@ -869,7 +835,7 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
   <div style="position:relative">
     <div class="section-label reveal">Don't Miss Out</div>
     <h2 class="cta-title reveal">Your Night<br>Awaits<span style="color:var(--gold)">.</span></h2>
-    <p class="cta-desc reveal">Join 175,000+ guests who chose destiny over ordinary.</p>
+    <p class="cta-desc reveal">Be part of the movement before everyone else catches on.</p>
     <div class="hero-buttons reveal">
       <a href="mailto:info@kizmatevents.com" class="btn-primary"><span>Contact Us</span></a>
       <a href="#events" class="btn-outline">Browse Events</a>
@@ -882,7 +848,7 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
   <div class="footer-grid">
     <div class="footer-brand">
       <a href="#" class="nav-logo" style="font-size:24px">KIZMAT<span>.</span></a>
-      <p>Michigan's most prestigious Desi & Bollywood events brand. Crafting unforgettable experiences since 2018.</p>
+      <p>Michigan's rising Desi & Bollywood events brand. 250+ guests at our debut — and we're just warming up.</p>
       <div class="footer-social"><a href="#">IG</a><a href="#">FB</a><a href="#">YT</a><a href="#">X</a></div>
     </div>
     <div><h4 class="footer-title">Navigate</h4><ul class="footer-links"><li><a href="#about">About</a></li><li><a href="#events">Events</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact</a></li></ul></div>
@@ -903,7 +869,7 @@ reveals.forEach(el=>obs.observe(el));
 
 // Counter
 const counters=document.querySelectorAll('.stat-number');
-const cObs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){const el=en.target,t=+el.dataset.target;let c=0;const s=Math.ceil(t/60);const timer=setInterval(()=>{c+=s;if(c>=t){c=t;clearInterval(timer)}el.textContent=c+'+'},25);cObs.unobserve(el)}})},{threshold:.5});
+const cObs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){const el=en.target,t=+el.dataset.target,suffix=el.dataset.suffix||'+';if(t===0){el.textContent=suffix;cObs.unobserve(el);return}let c=0;const s=Math.max(1,Math.ceil(t/60));const timer=setInterval(()=>{c+=s;if(c>=t){c=t;clearInterval(timer)}el.textContent=c+suffix},25);cObs.unobserve(el)}})},{threshold:.5});
 counters.forEach(c=>cObs.observe(c));
 
 // Smooth scroll
@@ -940,6 +906,17 @@ for(let i=0;i<noteCount;i++){
   n.textContent=notes[Math.floor(Math.random()*notes.length)];
   n.style.cssText=`left:${8+Math.random()*84}%;font-size:${16+Math.random()*18}px;color:${Math.random()>.5?'rgba(212,168,83,.58)':'rgba(245,240,232,.48)'};animation-duration:${4.5+Math.random()*4.5}s;animation-delay:${Math.random()*5}s`;
   notesWrap.appendChild(n);
+}
+
+// Generate crowd dot lights at the bottom
+const crowdDotsEl=document.getElementById('crowdDots');
+const crowdDotCount=isMobile?16:32;
+for(let i=0;i<crowdDotCount;i++){
+  const d=document.createElement('div');
+  d.className='crowd-dot-light';
+  d.style.animationDelay=`${Math.random()*2}s`;
+  d.style.animationDuration=`${1.5+Math.random()*2}s`;
+  crowdDotsEl.appendChild(d);
 }
 </script>
 </body>
